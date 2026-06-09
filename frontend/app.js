@@ -1,4 +1,4 @@
-const API_BASE = 'http://127.0.0.1:8000/api';
+const API_BASE = 'https://kausbullw.pythonanywhere.com/api/movies/';
 
 async function fetchWithAuth(url, options = {}) {
     const sessionKey = localStorage.getItem('session_key');
