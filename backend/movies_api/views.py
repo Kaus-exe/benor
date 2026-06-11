@@ -5,6 +5,11 @@ from django.http import JsonResponse
 from django.views.decorators.http import require_http_methods
 from .models import Genre, Movie
 
+from django.shortcuts import render
+
+def index(request):
+    return render(request, 'index.html')
+
 def api_login(request):
     if request.method == 'POST':
         data = json.loads(request.body)
@@ -97,6 +102,7 @@ def movie_list_create(request):
             })
         return JsonResponse(data, safe=False)
 
+
     elif request.method == 'POST':
         movie = Movie.objects.create(
             title=request.POST.get('title'),
@@ -107,6 +113,7 @@ def movie_list_create(request):
             trailer_path=request.FILES.get('trailer')
         )
         return JsonResponse({'id': movie.id, 'status': 'created'}, status=201)
+
 
 @require_http_methods(["POST", "DELETE"])
 def movie_detail(request, pk):
@@ -132,3 +139,4 @@ def movie_detail(request, pk):
     elif request.method == 'DELETE':
         movie.delete()
         return JsonResponse({'status': 'deleted'})
+
